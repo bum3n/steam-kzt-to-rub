@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Steam KZT → RUB</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 14px;
+      width: 260px;
+      background: #1b2838;
+      color: #c7d5e0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #66c0f4;
+    }
+    .field {
+      margin-bottom: 10px;
+    }
+    label.block {
+      display: block;
+      margin-bottom: 4px;
+      color: #8f98a0;
+      font-size: 12px;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 6px 8px;
+      background: #2a475e;
+      border: 1px solid #3d6b8e;
+      border-radius: 3px;
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+    }
+    input[type="number"]:focus {
+      border-color: #66c0f4;
+    }
+    input[type="number"].invalid {
+      border-color: #d9534f;
+    }
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .check input {
+      accent-color: #66c0f4;
+      cursor: pointer;
+    }
+    .preview {
+      margin: 10px 0 12px;
+      padding: 7px 9px;
+      background: #171a21;
+      border-radius: 3px;
+      font-size: 12px;
+      color: #c7d5e0;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    button {
+      padding: 6px 14px;
+      background: #66c0f4;
+      color: #1b2838;
+      border: none;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #84cdf7;
+    }
+    #status {
+      font-size: 12px;
+      color: #a4d007;
+    }
+    #status.error {
+      color: #d9534f;
+    }
+  </style>
+</head>
+<body>
+  <h1>Steam KZT → RUB</h1>
+
+  <div class="field">
+    <label class="block" for="rate">Курс (₽ за 1 ₸)</label>
+    <input type="number" id="rate" step="0.0001" min="0" placeholder="0.18">
+  </div>
+
+  <label class="check">
+    <input type="checkbox" id="enabled">
+    <span>Включено</span>
+  </label>
+
+  <label class="check">
+    <input type="checkbox" id="decimals">
+    <span>Показывать копейки</span>
+  </label>
+
+  <div class="preview" id="preview">5 000 ₸ = 900 ₽</div>
+
+  <div class="actions">
+    <button type="button" id="save">Сохранить</button>
+    <span id="status"></span>
+  </div>
+
+  <script src="convert.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

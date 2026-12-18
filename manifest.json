@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Steam KZT → RUB",
+  "version": "1.0.0",
+  "description": "Заменяет цены в тенге на рубли по статичному курсу в Steam",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "KZT → RUB"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://store.steampowered.com/*",
+        "https://steamcommunity.com/*",
+        "https://checkout.steampowered.com/*"
+      ],
+      "js": ["convert.js", "content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
